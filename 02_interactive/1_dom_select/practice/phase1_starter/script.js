@@ -6,9 +6,19 @@
 // 힌트: document.getElementById('app-title')로 선택 후 .textContent 사용
 // 여기에 코드를 작성하세요 ↓
 
-// 미션 ② app-subtitle 텍스트 바꾸기
+const appTitle = document.getElementById("app-title");
+appTitle.textContent = "나만의 Todo 앱";
 
+// 미션 ② app-subtitle 텍스트 바꾸기
+const appSubTitle = document.getElementById("app-subtitle");
+appSubTitle.textContent = "일상의 루틴 만들기의 시작!";
 // 미션 ③ remaining-count 숫자를 3으로 바꾸기
+const countChange = document.getElementById("remaining-count");
+countChange.textContent = 3;
 
 // 미션 ④ todo-list 요소를 콘솔에 출력하기
+const toDoList = document.getElementById("todo-list");
+const children = toDoList.children;
+
+console.log(children);
 // 힌트: console.log()를 사용하세요

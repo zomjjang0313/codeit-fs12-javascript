@@ -21,14 +21,14 @@ const MOOD_EMOJIS = {
 // 괄호 안에 CSS 선택자(id는 '#이름', class는 '.이름')를 넣으면 됩니다.
 
 // TODO: 각 변수에 알맞은 요소를 선택하세요
-const diaryForm = null; // 힌트: '#diary-form'
-const titleInput = null; // 힌트: '#title-input'
-const contentInput = null; // 힌트: '#content-input'
-const moodSelect = null; // 힌트: '#mood-select'
-const submitBtn = null; // 힌트: '#submit-btn'
-const diaryList = null; // 힌트: '#diary-list'
-const emptyMessage = null; // 힌트: '#empty-message'
-const statsContainer = null; // 힌트: '#stats'
+const diaryForm = document.querySelector(`#diary-form`); // 힌트: '#diary-form'
+const titleInput = document.querySelector(`#title-input`); // 힌트: '#title-input'
+const contentInput = document.querySelector(`#content-input`); // 힌트: '#content-input'
+const moodSelect = document.querySelector(`#mood-select`); // 힌트: '#mood-select'
+const submitBtn = document.querySelector(`#submit-btn`); // 힌트: '#submit-btn'
+const diaryList = document.querySelector(`#diary-list`); // 힌트: '#diary-list'
+const emptyMessage = document.querySelector(`#empty-message`); // 힌트: '#empty-message'
+const statsContainer = document.querySelector(`#stats`); // 힌트: '#stats'
 
 // ============================================
 // Part 2: 데이터 구조 만들기
@@ -44,7 +44,7 @@ const statsContainer = null; // 힌트: '#stats'
 // }
 
 // TODO: 빈 일기장 배열을 선언하세요
-let diary;
+let diary = [];
 
 // 일기 ID를 자동으로 증가시키기 위한 변수 (제공됨)
 let nextId = 1;
@@ -57,18 +57,26 @@ let editingId = null;
 // Part 3: 일기 추가하기 (Create)
 // ============================================
 
+// TODO: 새 일기 객체를 만들어서 diary 배열에 추가하세요
+// 단계:
+// 1. 새 객체를 만드세요 (id, date, title, content, mood 속성)
+//    - id는 nextId를 사용
+//    - date는 new Date().toISOString().slice(0, 10)
+//    - title, content, mood는 파라미터 값 사용
 function addEntry(title, content, mood) {
-  // TODO: 새 일기 객체를 만들어서 diary 배열에 추가하세요
-  //
-  // 단계:
-  // 1. 새 객체를 만드세요 (id, date, title, content, mood 속성)
-  //    - id는 nextId를 사용
-  //    - date는 new Date().toISOString().slice(0, 10)
-  //    - title, content, mood는 파라미터 값 사용
+  const newEntry = {
+    id: nextId,
+    date: new Date().toISOString().slice(0, 10),
+    title,
+    content,
+    mood,
+  };
   // 2. 배열에 추가하세요
+  diary.push(newEntry);
   // 3. nextId를 1 증가시키세요
   //
   // 힌트: 배열 끝에 요소를 추가하는 메서드는?
+  nextId++;
 }
 
 // ============================================
@@ -76,46 +84,112 @@ function addEntry(title, content, mood) {
 // ============================================
 
 // 4-1. 일기 하나를 HTML 요소로 만들기
+
+// [계산] createElement, className, textContent 생성하는 계산 함수
+
 function renderEntry(entry) {
-  // TODO: 일기 항목 하나를 DOM 요소로 만들어서 반환(return)하세요
-  //
-  // 만들어야 할 HTML 구조:
-  // <div class="entry">
-  //   <div class="entry-header">
-  //     <span class="entry-mood">😊</span>
-  //     <h3 class="entry-title">제목</h3>
-  //     <span class="entry-date">2026-03-09</span>
-  //   </div>
-  //   <p class="entry-content">내용</p>
-  //   <div class="entry-actions">
-  //     <button class="edit-btn">수정</button>
-  //     <button class="delete-btn">삭제</button>
-  //   </div>
-  // </div>
-  //
-  // 단계:
-  // 1. document.createElement('div')로 컨테이너를 만들고 className = 'entry' 설정
-  // 2. 헤더 영역을 만들고 (className = 'entry-header')
-  //    - 기분 이모지 span (MOOD_EMOJIS[entry.mood] 활용)
-  //    - 제목 h3 (entry.title을 textContent로)
-  //    - 날짜 span (entry.date를 textContent로)
-  //    을 각각 만들어서 헤더에 appendChild
-  // 3. 내용 p 요소를 만들기 (entry.content를 textContent로)
-  // 4. 버튼 영역을 만들고 (className = 'entry-actions')
-  //    - 수정 버튼: className = 'edit-btn', textContent = '수정'
-  //    - 삭제 버튼: className = 'delete-btn', textContent = '삭제'
-  // 5. 수정 버튼에 클릭 이벤트 추가:
-  //    editBtn.addEventListener('click', function() { fillFormForEdit(entry.id); });
-  // 6. 삭제 버튼에 클릭 이벤트 추가:
-  //    deleteBtn.addEventListener('click', function() { deleteEntry(entry.id); });
-  // 7. 컨테이너에 헤더, 내용, 버튼 영역을 순서대로 appendChild
-  // 8. 컨테이너를 return
-  //
-  // 힌트: createElement, textContent, className, appendChild, addEventListener
+  const diaryDiv = document.createElement("div");
+  diaryDiv.className = "entry";
+
+  const entryHeader = document.createElement("div");
+  entryHeader.className = "entry-header";
+
+  const moodSpan = document.createElement("span");
+  moodSpan.className = "entry-mood";
+  moodSpan.textContent = MOOD_EMOJIS[entry.mood];
+
+  const entryTitle = document.createElement("h3");
+  entryTitle.className = "entry-title";
+  entryTitle.textContent = entry.title;
+
+  const entryDate = document.createElement("span");
+  entryDate.className = "entry-date";
+  entryDate.textContent = entry.date;
+
+  entryHeader.appendChild(moodSpan);
+  entryHeader.appendChild(entryTitle);
+  entryHeader.appendChild(entryDate);
+
+  const entryContent = document.createElement("p");
+  entryContent.className = "entry-content";
+  entryContent.textContent = entry.content;
+
+  const entryActions = document.createElement("div");
+  entryActions.className = "entry-actions";
+
+  const editBtn = document.createElement("button");
+  editBtn.className = "edit-btn";
+  editBtn.textContent = "수정";
+  editBtn.addEventListener("click", function () {
+    fillFormForEdit(entry.id);
+  });
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.className = "delete-btn";
+  deleteBtn.textContent = "삭제";
+  deleteBtn.addEventListener("click", function () {
+    deleteEntry(entry.id);
+  });
+
+  entryActions.appendChild(editBtn);
+  entryActions.appendChild(deleteBtn);
+
+  diaryDiv.appendChild(entryHeader);
+  diaryDiv.appendChild(entryContent);
+  diaryDiv.appendChild(entryActions);
+
+  return diaryDiv;
 }
+
+// TODO: 일기 항목 하나를 DOM 요소로 만들어서 반환(return)하세요
+// 만들어야 할 HTML 구조:
+// <div class="entry">
+//   <div class="entry-header">
+//     <span class="entry-mood">😊</span>
+//     <h3 class="entry-title">제목</h3>
+//     <span class="entry-date">2026-03-09</span>
+//   </div>
+//   <p class="entry-content">내용</p>
+//   <div class="entry-actions">
+//     <button class="edit-btn">수정</button>
+//     <button class="delete-btn">삭제</button>
+//   </div>
+// </div>
+//
+// 단계:
+// 1. document.createElement('div')로 컨테이너를 만들고 className = 'entry' 설정
+// 2. 헤더 영역을 만들고 (className = 'entry-header')
+//    - 기분 이모지 span (MOOD_EMOJIS[entry.mood] 활용)
+//    - 제목 h3 (entry.title을 textContent로)
+//    - 날짜 span (entry.date를 textContent로)
+//    을 각각 만들어서 헤더에 appendChild
+// 3. 내용 p 요소를 만들기 (entry.content를 textContent로)
+// 4. 버튼 영역을 만들고 (className = 'entry-actions')
+//    - 수정 버튼: className = 'edit-btn', textContent = '수정'
+//    - 삭제 버튼: className = 'delete-btn', textContent = '삭제'
+// 5. 수정 버튼에 클릭 이벤트 추가:
+//    editBtn.addEventListener('click', function() { fillFormForEdit(entry.id); });
+// 6. 삭제 버튼에 클릭 이벤트 추가:
+//    deleteBtn.addEventListener('click', function() { deleteEntry(entry.id); });
+// 7. 컨테이너에 헤더, 내용, 버튼 영역을 순서대로 appendChild
+// 8. 컨테이너를 return
+//
+// 힌트: createElement, textContent, className, appendChild, addEventListener
 
 // 4-2. 전체 일기 목록 그리기
 function renderAllEntries() {
+  diaryList.innerHTML = "";
+  if (diary.length === 0) {
+    emptyMessage.style.display = "block"; // "작성된 일기가 없습니다" 표시
+  } else {
+    emptyMessage.style.display = "none"; // 목록이 있으면 메시지 숨김
+  }
+
+  diary.forEach(function (entry) {
+    const entryElement = renderEntry(entry); // 아까 만든 공장에서 DOM 요소를 찍어냄
+    diaryList.appendChild(entryElement); // 완성된 요소를 리스트에 붙임
+  });
+
   // TODO: diary 배열의 모든 일기를 화면에 그리세요
   //
   // 단계:
@@ -136,6 +210,13 @@ function renderAllEntries() {
 // 5-1. 배열에서 일기 데이터 수정
 function updateEntry(id, updates) {
   // TODO: diary 배열에서 id가 일치하는 일기를 찾아서 수정하세요
+  diary = diary.map((entry) => {
+    if (entry.id === id) {
+      return { ...entry, ...updates };
+    }
+    return entry;
+  });
+
   //
   // 단계:
   // 1. diary 배열에서 id가 일치하는 항목을 찾으세요
@@ -149,34 +230,53 @@ function updateEntry(id, updates) {
 // 5-2. 수정할 일기를 폼에 채우기
 function fillFormForEdit(id) {
   // TODO: id로 일기를 찾아서 폼 입력칸에 기존 값을 채우세요
-  //
-  // 단계:
-  // 1. diary 배열에서 id가 일치하는 항목을 찾으세요
-  // 2. 찾은 항목이 없으면 return
-  // 3. 폼에 값을 채우세요:
-  //    - titleInput.value = 찾은 일기의 title
-  //    - contentInput.value = 찾은 일기의 content
-  //    - moodSelect.value = 찾은 일기의 mood
-  // 4. editingId = id (수정 모드로 전환)
-  // 5. submitBtn.textContent = '수정 완료' (버튼 텍스트 변경)
-  //
-  // 힌트: DOM 요소의 .value 속성에 값을 넣으면 입력칸에 표시됩니다
+  const entryToEdit = diary.find(function (entry) {
+    return entry.id === id;
+  });
+  if (!entryToEdit) return;
+
+  titleInput.value = entryToEdit.title;
+  contentInput.value = entryToEdit.content;
+  moodSelect.value = entryToEdit.mood;
+
+  editingId = id;
+  submitBtn.textContent = "수정 완료";
 }
+//
+// 단계:
+// 1. diary 배열에서 id가 일치하는 항목을 찾으세요
+// 2. 찾은 항목이 없으면 return
+// 3. 폼에 값을 채우세요:
+//    - titleInput.value = 찾은 일기의 title
+//    - contentInput.value = 찾은 일기의 content
+//    - moodSelect.value = 찾은 일기의 mood
+// 4. editingId = id (수정 모드로 전환)
+// 5. submitBtn.textContent = '수정 완료' (버튼 텍스트 변경)
+//
+// 힌트: DOM 요소의 .value 속성에 값을 넣으면 입력칸에 표시됩니다
 
 // ============================================
 // Part 6: 일기 삭제하기 (Delete)
 // ============================================
 
 function deleteEntry(id) {
-  // TODO: diary 배열에서 id가 일치하는 일기를 삭제하고 화면을 갱신하세요
-  //
-  // 단계:
-  // 1. 삭제할 일기의 '인덱스'를 찾으세요
-  // 2. 인덱스가 유효하면 (-1이 아니면) 배열에서 해당 요소를 제거하세요
-  // 3. renderAllEntries()를 호출해서 화면을 갱신하세요
-  //
-  // 힌트: findIndex()로 인덱스 찾기, splice()로 제거
+  const index = diary.findIndex(function (entry) {
+    return entry.id === id;
+  });
+  if (index !== -1) {
+    diary.splice(index, 1);
+  }
+  renderAllEntries();
+  renderStats();
 }
+// TODO: diary 배열에서 id가 일치하는 일기를 삭제하고 화면을 갱신하세요
+//
+// 단계:
+// 1. 삭제할 일기의 '인덱스'를 찾으세요
+// 2. 인덱스가 유효하면 (-1이 아니면) 배열에서 해당 요소를 제거하세요
+// 3. renderAllEntries()를 호출해서 화면을 갱신하세요
+//
+// 힌트: findIndex()로 인덱스 찾기, splice()로 제거
 
 // ============================================
 // Part 7: 이벤트 연결하기
@@ -184,6 +284,12 @@ function deleteEntry(id) {
 
 // 7-1. 폼 초기화
 function clearForm() {
+  titleInput.value = "";
+  contentInput.value = "";
+  moodSelect.selectedIndex = 0;
+  editingId = null;
+  submitBtn.textContent = "일기 추가";
+
   // TODO: 폼의 모든 입력값을 초기화하세요
   //
   // 단계:
@@ -196,27 +302,39 @@ function clearForm() {
 
 // 7-2. 폼 제출 처리
 function handleSubmit(e) {
-  // TODO: 폼이 제출되면 일기를 추가하거나 수정하세요
-  //
-  // 단계:
-  // 1. e.preventDefault()로 페이지 새로고침 방지
-  // 2. 입력값 가져오기:
-  //    const title = titleInput.value;
-  //    const content = contentInput.value;
-  //    const mood = moodSelect.value;
-  // 3. 수정 모드인지 확인:
-  //    if (editingId) → updateEntry(editingId, { title, content, mood })
-  //    else → addEntry(title, content, mood)
-  // 4. clearForm()으로 폼 초기화
-  // 5. renderAllEntries()로 화면 갱신
+  e.preventDefault();
+  const title = titleInput.value;
+  const content = contentInput.value;
+  const mood = moodSelect.value;
+  if (editingId) {
+    updateEntry(editingId, { title, content, mood });
+  } else {
+    addEntry(title, content, mood);
+  }
+  clearForm();
+  renderAllEntries();
+  renderStats();
 }
+// TODO: 폼이 제출되면 일기를 추가하거나 수정하세요
+//
+// 단계:
+// 1. e.preventDefault()로 페이지 새로고침 방지
+// 2. 입력값 가져오기:
+//    const title = titleInput.value;
+//    const content = contentInput.value;
+//    const mood = moodSelect.value;
+// 3. 수정 모드인지 확인:
+//    if (editingId) → updateEntry(editingId, { title, content, mood })
+//    else → addEntry(title, content, mood)
+// 4. clearForm()으로 폼 초기화
+// 5. renderAllEntries()로 화면 갱신
 
 // 7-3. 이벤트 리스너 등록
 // TODO: diaryForm에 'submit' 이벤트 리스너를 연결하세요
 // 힌트: diaryForm.addEventListener('submit', handleSubmit);
 // (Part 1에서 diaryForm을 올바르게 선택해야 동작합니다!)
 if (diaryForm) {
-  // TODO: 여기에 addEventListener를 작성하세요
+  diaryForm.addEventListener("submit", handleSubmit);
 }
 
 // ============================================
@@ -225,42 +343,70 @@ if (diaryForm) {
 
 // 8-1. 통계 데이터 계산
 function getDiaryStats() {
-  // TODO: 일기장의 통계 객체를 만들어 반환하세요
-  //
-  // 반환 형태:
-  // {
-  //   total: 전체 일기 수,
-  //   moods: { happy: 1, sad: 2, ... }  ← 기분별 개수
-  // }
-  //
-  // 단계:
-  // 1. total은 diary 배열의 길이
-  // 2. moods는 빈 객체 {}로 시작
-  // 3. diary를 순회하면서 각 항목의 mood를 키로 사용해 개수를 세세요
-  //
-  // 힌트: if (moods[mood]) { moods[mood]++ } else { moods[mood] = 1 }
+  const total = diary.length;
+  const moods = diary.reduce((acc, entry) => {
+    const mood = entry.mood;
+    acc[mood] = (acc[mood] || 0) + 1; // 기분이 이미 있으면 +1, 없으면 1로 시작
+    return acc;
+  }, {});
+
+  return { total, moods };
 }
+// TODO: 일기장의 통계 객체를 만들어 반환하세요
+//
+// 반환 형태:
+// {
+//   total: 전체 일기 수,
+//   moods: { happy: 1, sad: 2, ... }  ← 기분별 개수
+// }
+//
+// 단계:
+// 1. total은 diary 배열의 길이
+// 2. moods는 빈 객체 {}로 시작
+// 3. diary를 순회하면서 각 항목의 mood를 키로 사용해 개수를 세세요
+//
+// 힌트: if (moods[mood]) { moods[mood]++ } else { moods[mood] = 1 }
 
 // 8-2. 통계를 화면에 그리기
 function renderStats() {
-  // TODO: getDiaryStats()의 결과를 statsContainer에 표시하세요
-  //
-  // 표시 예:
-  //   전체 일기: 5개
-  //   😊 행복: 2개  😢 슬픔: 1개  🎉 신남: 2개
-  //
-  // 단계:
-  // 1. const stats = getDiaryStats()로 통계를 가져오세요
-  //    (stats가 없으면 return)
-  // 2. statsContainer.innerHTML = ''으로 비우세요
-  // 3. '전체 일기: N개' 요소를 만들어 추가하세요
-  // 4. stats.moods 객체를 순회하면서 (for...in 또는 Object.entries)
-  //    각 기분별 개수를 요소로 만들어 추가하세요
-  //    (MOOD_EMOJIS[mood]로 이모지를 가져올 수 있습니다)
-  //
-  // 힌트: createElement, textContent, appendChild
-  // CSS 클래스: 'stats-grid' (컨테이너), 'stat-item' (각 항목), 'stat-total' (전체 개수)
+  const stats = getDiaryStats();
+  if (!statsContainer) return;
+  statsContainer.innerHTML = "";
+  const totalDiv = document.createElement("div");
+  totalDiv.className = "stat-total";
+  totalDiv.textContent = `전체 일기: ${stats.total}개`;
+  statsContainer.appendChild(totalDiv);
+
+  const statsGrid = document.createElement("div");
+  statsGrid.className = "stats-grid";
+
+  Object.entries(stats.moods).forEach(([mood, count]) => {
+    const statItem = document.createElement("div");
+    statItem.className = "stat-item";
+    statItem.textContent = `${MOOD_EMOJIS[mood]} ${count}개`;
+    statsGrid.appendChild(statItem);
+  });
+
+  statsContainer.appendChild(statsGrid);
 }
+
+// TODO: getDiaryStats()의 결과를 statsContainer에 표시하세요
+//
+// 표시 예:
+//   전체 일기: 5개
+//   😊 행복: 2개  😢 슬픔: 1개  🎉 신남: 2개
+//
+// 단계:
+// 1. const stats = getDiaryStats()로 통계를 가져오세요
+//    (stats가 없으면 return)
+// 2. statsContainer.innerHTML = ''으로 비우세요
+// 3. '전체 일기: N개' 요소를 만들어 추가하세요
+// 4. stats.moods 객체를 순회하면서 (for...in 또는 Object.entries)
+//    각 기분별 개수를 요소로 만들어 추가하세요
+//    (MOOD_EMOJIS[mood]로 이모지를 가져올 수 있습니다)
+//
+// 힌트: createElement, textContent, appendChild
+// CSS 클래스: 'stats-grid' (컨테이너), 'stat-item' (각 항목), 'stat-total' (전체 개수)
 
 // ============================================
 // 도전 과제 (다 풀었다면 시도해보세요!)
